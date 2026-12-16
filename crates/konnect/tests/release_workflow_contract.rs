@@ -72,6 +72,9 @@ fn release_pcm_validation_uses_the_effective_release_version() {
     );
 }
 
+const PROTOC_WIN_URL: &str = "protobuf/releases/download/v23.4/protoc-23.4-win64.zip";
+const PROTOC_WIN_SHA256: &str = "a309c39442fb75f0db343cb22c111a00f91cdf0767f332e170644b9378e2bcc6";
+
 #[test]
 fn workflows_do_not_depend_on_node20_setup_protoc() {
     for name in ["ci.yml", "e2e-kicad.yml", "release.yml"] {
@@ -88,9 +91,8 @@ fn workflows_do_not_depend_on_node20_setup_protoc() {
         // protoc 23.4 archive verified against install-action's pinned SHA-256.
         let via_install_action =
             source.contains("tool: protoc@3.23.4") && source.contains("fallback: none");
-        let via_verified_download = source
-            .contains("protobuf/releases/download/v23.4/protoc-23.4-win64.zip")
-            && source.contains("a309c39442fb75f0db343cb22c111a00f91cdf0767f332e170644b9378e2bcc6");
+        let via_verified_download =
+            source.contains(PROTOC_WIN_URL) && source.contains(PROTOC_WIN_SHA256);
         assert!(
             via_install_action || via_verified_download,
             "{name} must install the reviewed protoc version without an unreviewed fallback"
