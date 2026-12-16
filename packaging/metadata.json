@@ -13,8 +13,8 @@
   },
   "license": "open-source",
   "resources": {
-    "homepage": "https://github.com/twisted-builds-llc/Konnect",
-    "Issues": "https://github.com/twisted-builds-llc/Konnect/issues"
+    "homepage": "https://github.com/twisted-builds-llc/twisted-konnect",
+    "Issues": "https://github.com/twisted-builds-llc/twisted-konnect/issues"
   },
   "versions": [
     {
@@ -27,7 +27,7 @@
   "maintainer": {
     "name": "Twisted Builds LLC",
     "contact": {
-      "web": "https://github.com/twisted-builds-llc/Konnect"
+      "web": "https://github.com/twisted-builds-llc/twisted-konnect"
     }
   }
 }

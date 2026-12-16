@@ -9,7 +9,7 @@ priority.
 > project. Issue, PR, and discussion links point to the archived
 > [mixelpixx/Konnect](https://github.com/mixelpixx/Konnect) repository, kept for
 > their history. New work is tracked in
-> [twisted-builds-llc/Konnect issues](https://github.com/twisted-builds-llc/Konnect/issues).
+> [twisted-builds-llc/twisted-konnect issues](https://github.com/twisted-builds-llc/twisted-konnect/issues).
 
 This roadmap reflects the original project's `main` at
 [v0.13.0](https://github.com/mixelpixx/Konnect/releases/tag/v0.13.0).

@@ -8,8 +8,8 @@
 
 **The open-source continuation of Konnect, maintained by [Twisted Builds LLC](https://github.com/twisted-builds-llc).**
 
-[Download](https://github.com/twisted-builds-llc/Konnect/releases) ·
-[Issues](https://github.com/twisted-builds-llc/Konnect/issues) ·
+[Download](https://github.com/twisted-builds-llc/twisted-konnect/releases) ·
+[Issues](https://github.com/twisted-builds-llc/twisted-konnect/issues) ·
 [License: AGPL-3.0](LICENSE)
 
 </div>
@@ -28,7 +28,7 @@ picks up from there so that an open, community-maintained version keeps going.
 - **It is a separate project.** Twisted Konnect is not affiliated with, endorsed by,
   or supported by Orchis.ai LLC, Konnect-EDA, or the original maintainers. Please
   report problems with this version
-  [here](https://github.com/twisted-builds-llc/Konnect/issues), not upstream.
+  [here](https://github.com/twisted-builds-llc/twisted-konnect/issues), not upstream.
 - **It installs separately.** The KiCAD plugin identifier is
   `com.github.twisted-builds-llc.konnect`, so it never collides with the original
   package. If you have the original Konnect plugin installed, uninstall it in the
@@ -146,7 +146,7 @@ Konnect.
 
 ### From the KiCAD Plugin Manager (recommended)
 
-1. Download the package for your OS from [Releases](https://github.com/twisted-builds-llc/Konnect/releases):
+1. Download the package for your OS from [Releases](https://github.com/twisted-builds-llc/twisted-konnect/releases):
    `konnect-pcm-v<version>-windows.zip`, `-macos.zip`, or `-linux.zip`. Each
    bundles that platform's server binary — the macOS package is a universal
    build, so one download covers Apple Silicon and Intel. (The `konnect-pcm-*`
@@ -243,7 +243,7 @@ it is not silently guessed from a directory name.
 
 ### macOS
 
-The [Releases](https://github.com/twisted-builds-llc/Konnect/releases) page ships
+The [Releases](https://github.com/twisted-builds-llc/twisted-konnect/releases) page ships
 standalone server binaries for both Apple Silicon (`aarch64-apple-darwin`) and
 Intel (`x86_64-apple-darwin`). They are not yet code-signed, so if you download
 one through a browser, clear the quarantine flag before first launch:
@@ -399,6 +399,6 @@ works only when passed with `--config`.)
 
 ## Support
 
-- Issues & feature requests: [GitHub Issues](https://github.com/twisted-builds-llc/Konnect/issues)
+- Issues & feature requests: [GitHub Issues](https://github.com/twisted-builds-llc/twisted-konnect/issues)
 - Roadmap: [ROADMAP.md](ROADMAP.md)
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
