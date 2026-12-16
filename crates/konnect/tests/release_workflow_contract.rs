@@ -72,6 +72,9 @@ fn release_pcm_validation_uses_the_effective_release_version() {
     );
 }
 
+const PROTOC_WIN_URL: &str = "protobuf/releases/download/v23.4/protoc-23.4-win64.zip";
+const PROTOC_WIN_SHA256: &str = "a309c39442fb75f0db343cb22c111a00f91cdf0767f332e170644b9378e2bcc6";
+
 #[test]
 fn workflows_do_not_depend_on_node20_setup_protoc() {
     for name in ["ci.yml", "e2e-kicad.yml", "release.yml"] {
@@ -83,10 +86,23 @@ fn workflows_do_not_depend_on_node20_setup_protoc() {
             !source.contains("arduino/setup-protoc"),
             "{name} must not reintroduce the Node-20 setup-protoc action"
         );
+        // Either the pinned install-action (no fallback) or, on Windows where
+        // install-action hits a bash startup failure, the same official
+        // protoc 23.4 archive verified against install-action's pinned SHA-256.
+        let via_install_action =
+            source.contains("tool: protoc@3.23.4") && source.contains("fallback: none");
+        let via_verified_download =
+            source.contains(PROTOC_WIN_URL) && source.contains(PROTOC_WIN_SHA256);
         assert!(
-            source.contains("tool: protoc@3.23.4") && source.contains("fallback: none"),
+            via_install_action || via_verified_download,
             "{name} must install the reviewed protoc version without an unreviewed fallback"
         );
+        if source.contains("protoc-23.4-win64.zip") {
+            assert!(
+                via_verified_download,
+                "{name} downloads protoc directly but does not verify the pinned SHA-256"
+            );
+        }
     }
 }
 

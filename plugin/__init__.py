@@ -246,10 +246,10 @@ def is_server_running():
 
 class KonnectPlugin(pcbnew.ActionPlugin):
     def defaults(self):
-        self.name = "Konnect"
+        self.name = "Twisted Konnect"
         self.category = "AI Tools"
         self.description = (
-            "Configure and control the Konnect -- enables AI assistants "
+            "Configure and control Twisted Konnect -- enables AI assistants "
             "like Claude to design PCBs and schematics via the Model Context Protocol."
         )
         self.show_toolbar_button = True

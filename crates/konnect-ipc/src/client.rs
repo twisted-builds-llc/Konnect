@@ -1084,7 +1084,7 @@ impl KiCadIpcClient {
                  (3) restart the AI client so the server rereads settings. \
                  Alternatively set ipc_socket_path in konnect-settings.json or launch \
                  via KiCAD (which sets KICAD_API_SOCKET). \
-                 Full guide: https://github.com/mixelpixx/Konnect/blob/main/docs/TROUBLESHOOTING.md",
+                 Full guide: https://github.com/twisted-builds-llc/twisted-konnect/blob/main/docs/TROUBLESHOOTING.md",
             ));
         }
 
@@ -1165,7 +1165,7 @@ impl KiCadIpcClient {
                 reason,
                 format!(
                     "Cannot connect to KiCad IPC at {diagnostic_dial_url}: {error}. {} Guide: \
-                     https://github.com/mixelpixx/Konnect/blob/main/docs/TROUBLESHOOTING.md",
+                     https://github.com/twisted-builds-llc/twisted-konnect/blob/main/docs/TROUBLESHOOTING.md",
                     reason.explanation()
                 ),
             )
