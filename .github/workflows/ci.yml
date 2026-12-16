@@ -21,7 +21,11 @@ jobs:
     timeout-minutes: 30
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # macos-latest (and macos-15) jobs repeatedly sat unacquired by a hosted
+        # runner ("capacity constraints"); the release workflow moved to
+        # macos-15-intel for the same reason. GitHub supports the Intel macOS
+        # image until about fall 2027.
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
