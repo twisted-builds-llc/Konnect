@@ -1,11 +1,11 @@
 # cargo-deny configuration — dependency license gate.
 #
-# Konnect is AGPL-3.0 with a commercial dual license (COMMERCIAL.md), so every
-# dependency's license matters twice: it must be AGPL-compatible AND
-# redistributable under a proprietary commercial grant. Everything allowed
-# below satisfies both. Notably MPL-2.0 (resvg's family) is file-level
-# copyleft: fine to link, but commercial distributions must keep those files'
-# source available — recorded in THIRD_PARTY.md territory, not a blocker.
+# Twisted Konnect is AGPL-3.0-only, so every dependency's license must be
+# AGPL-compatible. The allow-list below was originally chosen to also permit
+# proprietary redistribution; it is kept as-is because it is a strict subset of
+# what AGPL-compatibility requires. Notably MPL-2.0 (resvg's family) is
+# file-level copyleft: fine to link, with those files' source kept available —
+# recorded in THIRD_PARTY.md territory, not a blocker.
 #
 # Run locally: cargo deny check licenses
 

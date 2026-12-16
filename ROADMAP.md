@@ -5,7 +5,13 @@ There are no promised dates: an item ships when its contract, implementation,
 and evidence agree. Opening or updating an issue is the best way to influence
 priority.
 
-This roadmap reflects `upstream/main` at
+> **Twisted Konnect note:** this roadmap was inherited from the original Konnect
+> project. Issue, PR, and discussion links point to the archived
+> [mixelpixx/Konnect](https://github.com/mixelpixx/Konnect) repository, kept for
+> their history. New work is tracked in
+> [twisted-builds-llc/Konnect issues](https://github.com/twisted-builds-llc/Konnect/issues).
+
+This roadmap reflects the original project's `main` at
 [v0.13.0](https://github.com/mixelpixx/Konnect/releases/tag/v0.13.0).
 Release notes describe what shipped; this file describes the remaining user
 outcomes and the architectural boundaries that constrain them. Priorities are

@@ -2,49 +2,55 @@
 
 <div align="center">
 
-<img src="resources/images/KiCAD-MCP-Server-rust.svg" alt="KiCAD-MCP-Server Logo" height="240" />
+<img src="resources/images/KiCAD-MCP-Server-rust.svg" alt="Twisted Konnect Logo" height="240" />
 
+# Twisted Konnect
 
-# Konnect has moved to Konnect-EDA
+**The open-source continuation of Konnect, maintained by [Twisted Builds LLC](https://github.com/twisted-builds-llc).**
 
-## [Go to Konnect-EDA →](https://github.com/Orchis-ai-LLC/Konnect-EDA)
+[Download](https://github.com/twisted-builds-llc/Konnect/releases) ·
+[Issues](https://github.com/twisted-builds-llc/Konnect/issues) ·
+[License: AGPL-3.0](LICENSE)
 
 </div>
 
-This repository is being archived, which makes it read-only. Development continues
-at Konnect-EDA, from Orchis.ai LLC.
+## About this fork
 
-## It stays free, unless you're a business
+In late 2026 the original Konnect project moved to a closed-source, commercial
+product (Konnect-EDA, from Orchis.ai LLC) and the
+[original repository](https://github.com/mixelpixx/Konnect) was archived. The last
+open-source code remains available under the GNU AGPL-3.0, and **Twisted Konnect**
+picks up from there so that an open, community-maintained version keeps going.
 
-Konnect-EDA is now commercial and closed source. Here's what that means for you:
+- **It stays open source.** Twisted Konnect is, and will remain, licensed under the
+  [GNU AGPL-3.0](LICENSE). There is no license key, no paid tier, and no commercial
+  relicensing.
+- **It is a separate project.** Twisted Konnect is not affiliated with, endorsed by,
+  or supported by Orchis.ai LLC, Konnect-EDA, or the original maintainers. Please
+  report problems with this version
+  [here](https://github.com/twisted-builds-llc/Konnect/issues), not upstream.
+- **It installs separately.** The KiCAD plugin identifier is
+  `com.github.twisted-builds-llc.konnect`, so it never collides with the original
+  package. If you have the original Konnect plugin installed, uninstall it in the
+  Plugin and Content Manager before installing Twisted Konnect. The binary and MCP
+  server name are still `konnect`, so existing AI-client configurations need only
+  their path updated.
 
-- **Everyone, businesses included:** free until version 1.0.
-- **Personal, hobby, student and open-hardware work:** still free after 1.0. You'll
-  need a license key, and that key is free too.
-- **Businesses:** a paid license from 1.0.
+See [NOTICE.md](NOTICE.md) for the record of what changed relative to the original.
 
-Business licenses pay for the work, and that's what lets us keep it free for
-everyone else.
+## Thank you
 
-**Nothing here is being taken away.** The code and releases in this repository stay
-available under the AGPL-3.0. The original
-[KiCAD MCP Server](https://github.com/mixelpixx/KiCAD-MCP-Server) stays open source
-under the MIT license and is still maintained. The boards you design are always yours.
-
-## Where to go now
-
-- **Downloads:** the [Konnect-EDA releases page](https://github.com/Orchis-ai-LLC/Konnect-EDA/releases).
-  The first release is coming soon.
-- **Bugs and feature requests:** the
-  [Konnect-EDA issue tracker](https://github.com/Orchis-ai-LLC/Konnect-EDA/issues).
-- **Want to help build it?** [Sign up to contribute](https://orchis.ai/konnect/join).
-- **Contributed to Konnect?** Please [complete your sign-off](https://orchis.ai/konnect/sign-off)
-  by November 20.
-- **Using it at a company?** See [licensing](https://konnect-eda.orchis.ai/licensing/).
-
-Thank you to everyone who built Konnect with us.
+Twisted Konnect exists only because of the work that came before it. Our sincere
+thanks go to **[mixelpixx](https://github.com/mixelpixx)**, who created Konnect and
+its predecessor, [KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server),
+and released them as open source; to **[neusse](https://github.com/neusse)**, whose
+maintainership shaped the routing bridge, platform support, and agent guidance; and
+to every one of the contributors whose names are in this repository's history. The
+architecture, the 228 tools, the test suites, and the documentation you find here
+are their work. We are grateful they shared it, and we intend to keep it open.
 
 ---
+
 
 **AI-assisted PCB design for KiCAD 10.** Konnect is a native KiCAD plugin — a single
 Rust binary — that lets Claude and other AI assistants design schematics and PCBs
@@ -140,7 +146,7 @@ Konnect.
 
 ### From the KiCAD Plugin Manager (recommended)
 
-1. Download the package for your OS from [Releases](https://github.com/mixelpixx/Konnect/releases):
+1. Download the package for your OS from [Releases](https://github.com/twisted-builds-llc/Konnect/releases):
    `konnect-pcm-v<version>-windows.zip`, `-macos.zip`, or `-linux.zip`. Each
    bundles that platform's server binary — the macOS package is a universal
    build, so one download covers Apple Silicon and Intel. (The `konnect-pcm-*`
@@ -237,7 +243,7 @@ it is not silently guessed from a directory name.
 
 ### macOS
 
-The [Releases](https://github.com/mixelpixx/Konnect/releases) page ships
+The [Releases](https://github.com/twisted-builds-llc/Konnect/releases) page ships
 standalone server binaries for both Apple Silicon (`aarch64-apple-darwin`) and
 Intel (`x86_64-apple-darwin`). They are not yet code-signed, so if you download
 one through a browser, clear the quarantine flag before first launch:
@@ -288,7 +294,7 @@ the Windows build yet.
 After a PCM install, the server binary lives in your KiCAD documents folder:
 
 ```
-C:\Users\<YOU>\Documents\KiCad\10.0\3rdparty\plugins\com_github_mixelpixx_konnect\bin\konnect.exe
+C:\Users\<YOU>\Documents\KiCad\10.0\3rdparty\plugins\com_github_twisted-builds-llc_konnect\bin\konnect.exe
 ```
 
 Edit `%APPDATA%\Claude\claude_desktop_config.json`:
@@ -297,7 +303,7 @@ Edit `%APPDATA%\Claude\claude_desktop_config.json`:
 {
   "mcpServers": {
     "konnect": {
-      "command": "C:\\Users\\<YOU>\\Documents\\KiCad\\10.0\\3rdparty\\plugins\\com_github_mixelpixx_konnect\\bin\\konnect.exe"
+      "command": "C:\\Users\\<YOU>\\Documents\\KiCad\\10.0\\3rdparty\\plugins\\com_github_twisted-builds-llc_konnect\\bin\\konnect.exe"
     }
   }
 }
@@ -340,17 +346,18 @@ the main workspace — see [DEV.md](DEV.md) for build steps.
   closed with `unsupported_capability`; it never edits the file underneath a
   live editor that cannot perform the native flip.
 
-## License: free for the little guys
+## License
 
-Konnect is licensed under the **[GNU AGPL-3.0](LICENSE)**.
+Twisted Konnect is licensed under the **[GNU AGPL-3.0](LICENSE)**, the same license
+the original Konnect code was released under.
 
-If you're a hobbyist, student, freelancer, or open-source project: **use it freely,
-no strings attached.** Design boards, ship them, sell them.
-
-If you're a business: the AGPL requires that anything you build on or around Konnect —
-including software provided over a network — be open-sourced under the same license.
-If that doesn't work for you, **commercial licenses are available**: see
-[COMMERCIAL.md](COMMERCIAL.md).
+Using it — designing boards, manufacturing them, selling them — is free for
+everyone, individuals and businesses alike. The boards and design files you
+produce are yours. The AGPL's obligations apply only when you distribute Konnect
+(modified or not) or let outside users interact with a modified version over a
+network: in those cases you must offer the corresponding source under the same
+license. Third-party components and their notices are listed in
+[THIRD_PARTY.md](THIRD_PARTY.md).
 
 ## Relationship to KiCAD-MCP-Server
 
@@ -366,7 +373,7 @@ the architecture it proved, rebuilt for production:
 | Schematic backend | kicad-skip + custom loaders | Native S-expression engine, atomic writes |
 | Context cost | Router pattern | Load/unload toolsets + observability |
 | Skills / agents | — | 6 skills + 2 agents bundled |
-| License | MIT | AGPL-3.0 + commercial |
+| License | MIT | AGPL-3.0 |
 
 ## Troubleshooting
 
@@ -392,9 +399,6 @@ works only when passed with `--config`.)
 
 ## Support
 
-- Community Discord: [join the Konnect community](https://discord.gg/NVp9RGMmDu)
-  for installation help, AI-client setup, design-workflow discussion,
-  contributor coordination, and live project-status updates
-- Issues & feature requests: [GitHub Issues](https://github.com/mixelpixx/Konnect/issues)
+- Issues & feature requests: [GitHub Issues](https://github.com/twisted-builds-llc/Konnect/issues)
 - Roadmap: [ROADMAP.md](ROADMAP.md)
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)

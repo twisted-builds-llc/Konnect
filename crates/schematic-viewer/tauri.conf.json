@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Konnect Schematic Viewer",
-  "version": "0.13.0",
-  "identifier": "com.github.mixelpixx.konnect.viewer",
+  "productName": "Twisted Konnect Schematic Viewer",
+  "version": "0.14.0",
+  "identifier": "com.github.twisted-builds-llc.konnect.viewer",
   "build": {
     "frontendDist": "frontend"
   },
@@ -10,7 +10,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "Schematic Viewer — Konnect",
+        "title": "Schematic Viewer — Twisted Konnect",
         "width": 1280,
         "height": 900,
         "resizable": true,
