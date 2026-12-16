@@ -136,10 +136,11 @@ jobs:
         include:
           - platform: windows
             os: windows-latest
-          # Pinned arm64 image: this job went unacquired on macos-latest three
-          # times in a row. It still builds the universal (arm64 + x86_64) binary.
+          # Intel runner: this job repeatedly went unacquired on the arm64 pool
+          # (macos-latest and macos-15, "capacity constraints"). It still builds
+          # the universal binary, cross-compiling the arm64 half.
           - platform: macos
-            os: macos-15
+            os: macos-15-intel
           - platform: linux
             os: ubuntu-latest
     steps:
