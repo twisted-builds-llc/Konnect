@@ -79,6 +79,14 @@ workflow remains separate because it installs KiCad and is not an ordinary
 per-PR gate. Apply the `run:e2e-kicad` label to run that same workflow for a
 pull request when KiCad-facing behavior needs hosted acceptance evidence.
 
+The macOS jobs are pinned to named runner images rather than `macos-latest`,
+whose hosted runners repeatedly left jobs unacquired until they were cancelled.
+CI's `Check & Test` matrix and the release workflow's `x86_64-apple-darwin`
+build and universal macOS PCM package run on `macos-15-intel` (GitHub supports
+that Intel image until about fall 2027). Only the `aarch64-apple-darwin` release
+build still runs on `macos-latest`. If a macOS job is cancelled without running
+any step, it never got a runner: re-run it before looking for a code fault.
+
 Before creating a release tag, dispatch `.github/workflows/release.yml` against
 the exact candidate ref. The manual entry point runs the release-profile target
 matrix, all three PCM package builds, and the reusable real-KiCad acceptance

@@ -10,6 +10,14 @@ priority.
 > [mixelpixx/Konnect](https://github.com/mixelpixx/Konnect) repository, kept for
 > their history. New work is tracked in
 > [twisted-builds-llc/twisted-konnect issues](https://github.com/twisted-builds-llc/twisted-konnect/issues).
+>
+> **Current status (2026-12-16):** Twisted Konnect
+> [v0.14.0](https://github.com/twisted-builds-llc/twisted-konnect/releases/tag/v0.14.0)
+> is published with release binaries for Linux (x86_64), Windows (x86_64), and
+> macOS (Apple Silicon and Intel), plus PCM packages for all three platforms
+> (the macOS package is universal). CI on `main` is green on all three
+> platforms. Changes merged since v0.14.0 are CI-only, so the next release waits
+> for a code change.
 
 This roadmap reflects the original project's `main` at
 [v0.13.0](https://github.com/mixelpixx/Konnect/releases/tag/v0.13.0).
