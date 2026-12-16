@@ -71,9 +71,29 @@ jobs:
         run: rustup target add ${{ matrix.target }}
 
       - uses: taiki-e/install-action@83ac0ad63c0167e6f06796fab0fce28db1bf3db0 # v2.87.22
+        if: runner.os != 'Windows'
         with:
           tool: protoc@3.23.4
           fallback: none
+      # taiki-e/install-action fails on windows-latest with a bash startup
+      # failure (actions/partner-runner-images#169), so Windows fetches the
+      # same official protoc 23.4 archive directly and checks the same SHA-256
+      # that install-action pins.
+      - name: Install protoc (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP "protoc.zip"
+          $dest = Join-Path $env:RUNNER_TEMP "protoc"
+          Invoke-WebRequest -Uri "https://github.com/protocolbuffers/protobuf/releases/download/v23.4/protoc-23.4-win64.zip" -OutFile $zip
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          if ($hash -ne "a309c39442fb75f0db343cb22c111a00f91cdf0767f332e170644b9378e2bcc6") {
+            Write-Error "protoc archive checksum mismatch: $hash"
+            exit 1
+          }
+          Expand-Archive -Path $zip -DestinationPath $dest -Force
+          Add-Content -Path $env:GITHUB_PATH -Value (Join-Path $dest "bin")
+          & (Join-Path $dest "bin\protoc.exe") --version
 
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
         with:
@@ -130,9 +150,29 @@ jobs:
         run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
 
       - uses: taiki-e/install-action@83ac0ad63c0167e6f06796fab0fce28db1bf3db0 # v2.87.22
+        if: runner.os != 'Windows'
         with:
           tool: protoc@3.23.4
           fallback: none
+      # taiki-e/install-action fails on windows-latest with a bash startup
+      # failure (actions/partner-runner-images#169), so Windows fetches the
+      # same official protoc 23.4 archive directly and checks the same SHA-256
+      # that install-action pins.
+      - name: Install protoc (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP "protoc.zip"
+          $dest = Join-Path $env:RUNNER_TEMP "protoc"
+          Invoke-WebRequest -Uri "https://github.com/protocolbuffers/protobuf/releases/download/v23.4/protoc-23.4-win64.zip" -OutFile $zip
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          if ($hash -ne "a309c39442fb75f0db343cb22c111a00f91cdf0767f332e170644b9378e2bcc6") {
+            Write-Error "protoc archive checksum mismatch: $hash"
+            exit 1
+          }
+          Expand-Archive -Path $zip -DestinationPath $dest -Force
+          Add-Content -Path $env:GITHUB_PATH -Value (Join-Path $dest "bin")
+          & (Join-Path $dest "bin\protoc.exe") --version
 
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
         with:
