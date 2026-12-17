@@ -191,7 +191,9 @@ cargo build --release -p konnect
 ### Install guidance for your AI client
 
 Konnect bundles shared KiCad skills for Claude and Codex. Select the client when
-installing, checking, or removing that guidance:
+installing, checking, or removing that guidance. A plugin install does not put
+`konnect` on your PATH: run it by its full path, as in
+[Setup with Claude Code](#setup-with-claude-code) (`"$KONNECT" init`).
 
 ```bash
 # Existing behavior remains the default: Claude skills, agents, and hooks
@@ -323,46 +325,79 @@ If KiCad's documents folder was moved, look under its `3rdparty/plugins` folder 
 
 ## Setup with Claude Code
 
-1. Check that the binary runs. This should print the version, not an error:
+Install the plugin in KiCad first ([Installation](#installation)). Then, in a
+terminal, set `KONNECT` to the server binary for your OS. The later steps use it,
+so run them in the same terminal.
+
+**Linux** (bash/zsh):
+
+```bash
+KONNECT="$HOME/.local/share/kicad/10.0/3rdparty/plugins/com_github_twisted-builds-llc_konnect/bin/konnect"
+```
+
+**macOS** (zsh/bash):
+
+```bash
+KONNECT="$HOME/Documents/KiCad/10.0/3rdparty/plugins/com_github_twisted-builds-llc_konnect/bin/konnect"
+```
+
+**Windows** (PowerShell):
+
+```powershell
+$KONNECT = "$env:USERPROFILE\Documents\KiCad\10.0\3rdparty\plugins\com_github_twisted-builds-llc_konnect\bin\konnect.exe"
+```
+
+If KiCad's documents folder was moved (for example by OneDrive on Windows), use
+the `3rdparty/plugins` folder under its new location.
+
+1. **Check that the binary runs.** This prints the version, not an error.
 
    ```bash
-   ~/.local/share/kicad/10.0/3rdparty/plugins/com_github_twisted-builds-llc_konnect/bin/konnect --version
+   "$KONNECT" --version        # PowerShell: & $KONNECT --version
    ```
 
-   On Linux, an error like `GLIBC_2.xx not found` means the binary is newer than
-   your system's C library; see [Troubleshooting](#troubleshooting).
+   On Linux, an error like `GLIBC_2.xx not found` means your system is older
+   than the binary supports; see [Troubleshooting](#troubleshooting).
 
-2. Register the server (user scope makes it available in every project). Use
-   your platform's path from the table above:
+2. **Register the MCP server.** `-s user` makes it available in every project.
 
    ```bash
-   claude mcp add konnect -s user -- ~/.local/share/kicad/10.0/3rdparty/plugins/com_github_twisted-builds-llc_konnect/bin/konnect
+   claude mcp add konnect -s user -- "$KONNECT"      # PowerShell: same, with $KONNECT
    ```
 
-   Or put the snippet from [examples/mcp.example.json](examples/) (Windows
-   paths; change them for your OS) in a
-   `.mcp.json` in your project root.
+   Alternatively, put the snippet from [examples/mcp.example.json](examples/) in
+   a `.mcp.json` in a project root, with the path changed for your OS.
 
-3. Install the skills, agents and hooks, running the same binary so the hooks
-   point at it:
+3. **Install the skills, agents and hooks.** Run this with the same binary, so
+   the hooks it writes to `~/.claude/settings.json` point at it:
 
    ```bash
-   ~/.local/share/kicad/10.0/3rdparty/plugins/com_github_twisted-builds-llc_konnect/bin/konnect init
+   "$KONNECT" init             # PowerShell: & $KONNECT init
    ```
 
-4. Restart Claude Code (it starts MCP servers only at launch) and check with
-   `claude mcp get konnect`: the status should be `Connected`.
+   Run it again after every Konnect update, or after the binary moves. See
+   [Install guidance for your AI client](#install-guidance-for-your-ai-client)
+   for Codex and for removing the guidance.
+
+4. **Restart Claude Code** (it starts MCP servers only at launch), then check:
+
+   ```bash
+   claude mcp get konnect
+   ```
+
+   The status should be `Connected`.
 
 ### Moving from the original Konnect plugin
 
 The original plugin lived in `.../plugins/com_github_mixelpixx_konnect/`. After
-uninstalling it, your MCP entry and the hooks in `~/.claude/settings.json` still
-point at that folder, and the server fails to start (`ENOENT`). Fix both:
+you uninstall it, your MCP entry and the hooks in `~/.claude/settings.json` still
+point at that folder, and the server fails to start (`ENOENT`). With `KONNECT`
+set as above, fix both:
 
 ```bash
 claude mcp remove konnect -s user
-claude mcp add konnect -s user -- <new path>/konnect
-<new path>/konnect init      # rewrites the hooks to the new binary
+claude mcp add konnect -s user -- "$KONNECT"
+"$KONNECT" init             # rewrites the hooks to the new binary
 ```
 
 ## Schematic viewer
