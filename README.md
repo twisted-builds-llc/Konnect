@@ -309,8 +309,61 @@ Edit `%APPDATA%\Claude\claude_desktop_config.json`:
 }
 ```
 
-Restart Claude Desktop and the Konnect tools appear. For Claude Code, drop the same
-snippet into a `.mcp.json` in your project root (see [examples/](examples/)).
+Restart Claude Desktop and the Konnect tools appear.
+
+### Server binary location by platform
+
+| OS | Path after a PCM install |
+|---|---|
+| Windows | `C:\Users\<YOU>\Documents\KiCad\10.0\3rdparty\plugins\com_github_twisted-builds-llc_konnect\bin\konnect.exe` |
+| macOS | `~/Documents/KiCad/10.0/3rdparty/plugins/com_github_twisted-builds-llc_konnect/bin/konnect` |
+| Linux | `~/.local/share/kicad/10.0/3rdparty/plugins/com_github_twisted-builds-llc_konnect/bin/konnect` |
+
+If KiCad's documents folder was moved, look under its `3rdparty/plugins` folder instead.
+
+## Setup with Claude Code
+
+1. Check that the binary runs. This should print the version, not an error:
+
+   ```bash
+   ~/.local/share/kicad/10.0/3rdparty/plugins/com_github_twisted-builds-llc_konnect/bin/konnect --version
+   ```
+
+   On Linux, an error like `GLIBC_2.xx not found` means the binary is newer than
+   your system's C library; see [Troubleshooting](#troubleshooting).
+
+2. Register the server (user scope makes it available in every project). Use
+   your platform's path from the table above:
+
+   ```bash
+   claude mcp add konnect -s user -- ~/.local/share/kicad/10.0/3rdparty/plugins/com_github_twisted-builds-llc_konnect/bin/konnect
+   ```
+
+   Or put the snippet from [examples/mcp.example.json](examples/) (Windows
+   paths; change them for your OS) in a
+   `.mcp.json` in your project root.
+
+3. Install the skills, agents and hooks, running the same binary so the hooks
+   point at it:
+
+   ```bash
+   ~/.local/share/kicad/10.0/3rdparty/plugins/com_github_twisted-builds-llc_konnect/bin/konnect init
+   ```
+
+4. Restart Claude Code (it starts MCP servers only at launch) and check with
+   `claude mcp get konnect`: the status should be `Connected`.
+
+### Moving from the original Konnect plugin
+
+The original plugin lived in `.../plugins/com_github_mixelpixx_konnect/`. After
+uninstalling it, your MCP entry and the hooks in `~/.claude/settings.json` still
+point at that folder, and the server fails to start (`ENOENT`). Fix both:
+
+```bash
+claude mcp remove konnect -s user
+claude mcp add konnect -s user -- <new path>/konnect
+<new path>/konnect init      # rewrites the hooks to the new binary
+```
 
 ## Schematic viewer
 
@@ -334,6 +387,9 @@ the main workspace — see [DEV.md](DEV.md) for build steps.
 
 ## Requirements
 
+- Linux release binaries: x86_64 with glibc 2.35 or newer (Ubuntu 22.04+,
+  Linux Mint 21+, Debian 12+, Fedora 36+). Check yours with `ldd --version`.
+  Older systems need a [source build](#build-from-source).
 - KiCAD 10 (Windows is the most-tested platform; macOS works from the release
   binaries or a source build — see the [macOS section](#macos) above. Linux
   compiles and passes tests in CI but hasn't had per-platform QA yet; both are
@@ -376,6 +432,18 @@ the architecture it proved, rebuilt for production:
 | License | MIT | AGPL-3.0 |
 
 ## Troubleshooting
+
+**Linux: `version 'GLIBC_2.xx' not found` / Claude shows "Failed to connect"** —
+the binary was built against a newer glibc than your system has. Linux assets from v0.14.0
+on (v0.14.0's were rebuilt on 2026-12-17) are built for glibc 2.35+; download
+the current asset for your release again, or
+[build from source](#build-from-source) on your own machine, which always
+matches your glibc. Do not try to upgrade the system glibc. Check what a binary
+needs with `objdump -T konnect | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1`.
+
+**Claude Code: `ENOENT` / no such file for `konnect`** — the configured path is
+wrong, usually still the old `com_github_mixelpixx_konnect` folder. See
+[Moving from the original Konnect plugin](#moving-from-the-original-konnect-plugin).
 
 **Plugin doesn't appear in KiCAD** — install via the Plugin and Content Manager (not
 manual copy), then restart KiCAD.

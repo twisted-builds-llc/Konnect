@@ -87,6 +87,15 @@ that Intel image until about fall 2027). Only the `aarch64-apple-darwin` release
 build still runs on `macos-latest`. If a macOS job is cancelled without running
 any step, it never got a runner: re-run it before looking for a code fault.
 
+The Linux release jobs are pinned to `ubuntu-22.04`, not `ubuntu-latest`. A
+Linux binary runs only on systems whose glibc is at least as new as the build
+runner's, and `ubuntu-latest` (glibc 2.43) produced binaries that would not
+start on Ubuntu 24.04 or Linux Mint 22. `packaging/check-glibc.sh` fails the
+release if the server or viewer needs a glibc newer than 2.35. When GitHub
+retires the `ubuntu-22.04` image, move to the oldest supported image, or build
+in an older container, and update the limit and the README's Linux
+requirement together.
+
 Before creating a release tag, dispatch `.github/workflows/release.yml` against
 the exact candidate ref. The manual entry point runs the release-profile target
 matrix, all three PCM package builds, and the reusable real-KiCad acceptance
